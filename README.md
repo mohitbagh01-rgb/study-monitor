@@ -195,7 +195,9 @@ Useful for checking whether the monitor sees the expected window and OCR status 
 
 ### Autostart
 
-The included `start_monitor.vbs` is a hidden launcher. For a portable setup, put a shortcut to `start_monitor.vbs` in:
+The included `start_monitor.vbs` is a launcher that starts the app with the tested `pythonw3.13.exe` interpreter. Your Windows Startup item (`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Study Monitor.vbs`) now points to this project launcher, so a login restart will bring the dashboard back.
+
+For a portable setup, copy `start_monitor.vbs` into `shell:startup` or create a shortcut to it:
 
 ```text
 shell:startup
@@ -207,11 +209,9 @@ Open it with Win+R:
 shell:startup
 ```
 
-The launcher uses the folder it lives in, so a shortcut to the project copy is better than copying the `.vbs` alone. If you copy it to Startup, update the script path or use a shortcut.
+The launcher uses the folder it lives in, so keep the `.vbs` and `study_monitor.py` together. If you move the project, update the path in the Startup copy or use a shortcut to the project launcher.
 
-To stop autostart, remove the shortcut/item from `shell:startup` or use the app's **Stop** control.
-
-> The current Windows Startup item may be an older copy. Replace it with a shortcut to the project launcher after updating.
+To stop autostart, remove the Startup item or use the app's **Stop** control.
 
 ---
 
@@ -315,6 +315,7 @@ StudyMonitor/
   models/
     yolov8n.onnx            # optional phone detector weights
     coco.names              # COCO class names
+    README.md               # model/license notes
   config.json               # local user settings (gitignored)
   config.example.json      # safe starting config
   state.json                # runtime state (local, gitignored)
