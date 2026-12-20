@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.env
+*.log
+state.json
+logs/*.csv
+logs/exports/
+study_monitor_v1_backup.py
+.DS_Store
+Thumbs.db
+desktop.ini
+config.json
